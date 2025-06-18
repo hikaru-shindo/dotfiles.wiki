@@ -231,6 +231,10 @@ blkid -s UUID -o value /dev/nvme0n1p3
 # edit grub defaults
 nvim /etc/default/grub
 
+# This following step is only required if you have encrypted your LVM partition. If you skipped the encryption
+# GRUB should automatically get all information required from your /etc/fstab and configure the command line
+# correctly on its own.
+#
 # Find the line GRUB_CMDLINE_LINUX= and change it to:
 # GRUB_CMDLINE_LINUX="cryptdevice=UUID=[PASTE UUID HERE]:crypt root=/dev/mapper/arch-root rootfstype=btrfs rootflags=subvol=@"
 
