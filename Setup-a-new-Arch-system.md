@@ -379,6 +379,9 @@ pacman -S git base-devel
 
 Now we can install paru:
 ```bash
+# Go to homedir
+cd ~
+
 # Download the paru source code
 git clone https://aur.archlinux.org/paru.git
 
@@ -431,7 +434,8 @@ WantedBy=timers.target
 
 Now we have defined our systemd timer and service units we can use to actually activate the scrubbing tasks for our subvolumes:
 ```
-systemctl enable btrfs-scrub@-.timer # this activates the scrub for the filesystem and all subvolumes mounted under /
+# this activates the scrub for the filesystem and all subvolumes mounted under /
+systemctl enable btrfs-scrub@-.timer
 # If you have additional btrfs filesystems mounted (not subvolumes, another disk formatted with btrfs
 # for example under /home/USER/Games
 systemctl enable btrfs-scrub@-home-USER-Games.timer
